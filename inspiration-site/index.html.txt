@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Вдохновение для творчества</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">✨ Искра</h1>
+            <p class="tagline">Твоё ежедневное вдохновение</p>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main">
+        <div class="container">
+            <div class="quote-card" id="quoteBlock">
+                <div class="quote-icon">"</div>
+                <p class="quote-text" id="quoteText">
+                    Загружаем мудрость...
+                </p>
+                <p class="quote-author" id="quoteAuthor">
+                    ⏳
+                </p>
+                <button class="btn-new-quote" id="newQuoteBtn">
+                    🔄 Новая цитата
+                </button>
+            </div>
+
+            <div class="inspiration-section">
+                <h2>🎨 Почему важно вдохновение?</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-emoji">🧠</div>
+                        <h3>Развитие</h3>
+                        <p>Новые идеи расширяют границы мышления и помогают расти.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-emoji">💪</div>
+                        <h3>Энергия</h3>
+                        <p>Вдохновение даёт силы для больших свершений и маленьких побед.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-emoji">🌈</div>
+                        <h3>Радость</h3>
+                        <p>Творчество делает каждый день ярче и осмысленнее.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Проект «Искра» | Сделано с ❤️ для вдохновения</p>
+        </div>
+    </footer>
+
+    <script>
+        // Коллекция вдохновляющих цитат
+        const quotes = [
+            { text: "Творчество — это просто соединение вещей. Когда вы спрашиваете творческих людей, как они что-то сделали, они чувствуют себя немного виноватыми, потому что на самом деле они ничего не делали, а просто заметили.", author: "Стив Джобс" },
+            { text: "Вы не можете исчерпать творческий потенциал. Чем больше вы его используете, тем больше он у вас есть.", author: "Майя Анжелу" },
+            { text: "Вдохновение существует, но оно должно застать вас за работой.", author: "Пабло Пикассо" },
+            { text: "Искусство — это ложь, которая помогает нам увидеть правду.", author: "Пабло Пикассо" },
+            { text: "Главный враг творчества — здравый смысл.", author: "Пабло Пикассо" },
+            { text: "Каждый ребенок — художник. Трудность в том, чтобы остаться художником, выйдя из детского возраста.", author: "Пабло Пикассо" },
+            { text: "Сначала рисуй как учили в детстве, а потом действуй наперекор всем правилам.", author: "Василий Кандинский" },
+            { text: "Идеи приходят, когда делаешь работу, а не когда ждешь у моря погоды.", author: "Остин Клеон" }
+        ];
+
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+
+        function updateQuote() {
+            const quote = getRandomQuote();
+            document.getElementById('quoteText').textContent = quote.text;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        // Загружаем первую цитату при открытии страницы
+        updateQuote();
+
+        // Вешаем обработчик на кнопку
+        document.getElementById('newQuoteBtn').addEventListener('click', updateQuote);
+    </script>
+</body>
+</html>
